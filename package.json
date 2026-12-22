@@ -42,7 +42,7 @@
   "devDependencies": {
     "eslint": "10.16.0",
     "eslint-config-next": "16.4.6",
-    "mongodb-memory-server-core": "11.4.0",
+    "mongodb-memory-server-core": "12.1.0",
     "playwright": "1.65.1",
     "prettier": "3.10.1",
     "sharp": "^0.35.5",
@@ -54,7 +54,8 @@
     "postcss": "$postcss",
     "nanoid": "^6.0.0",
     "sharp": "^0.35.5",
-    "effect": "^3.20.0",
+    "effect": "^3.22.2",
+    "@effect/platform": "^0.97.1",
     "source-map-js": "^1.2.2",
     "brace-expansion@1": "^1.1.21",
     "brace-expansion@5": "^5.0.12"
