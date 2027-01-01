@@ -10,6 +10,7 @@ import { connectToDB } from "../mongoose";
 import { type FeedSort, hotScoreExpression } from "../ranking";
 import { getSessionUserId } from "../session";
 import { escapeRegExp } from "../utils";
+import { IdeaValidation } from "../validations/idea";
 
 interface Params {
   text: string;
@@ -50,7 +51,7 @@ export async function createIdea({ text, author, communityId, path }: Params) {
     }
 
     const createdIdea = await Idea.create({
-      text,
+      text: IdeaValidation.shape.idea.parse(text),
       author,
       community: null,
     });

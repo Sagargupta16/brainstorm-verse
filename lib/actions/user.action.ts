@@ -8,6 +8,7 @@ import Vote from "../models/vote.model";
 import { revalidatePath } from "next/cache";
 import { getSessionUserId } from "../session";
 import { escapeRegExp } from "../utils";
+import { userValidation } from "../validations/user";
 
 interface Params {
   userId: string;
@@ -30,6 +31,8 @@ export async function updateUser({
   if (!sessionUserId || sessionUserId !== userId) {
     throw new Error("Unauthorized");
   }
+  // A server action can be called without the form, so check its rules here too
+  userValidation.parse({ profile_photo: image, name, username, bio });
 
   await connectToDB();
 
