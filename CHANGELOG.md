@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.5.1] - 2027-01-01
+
+- The `createIdea` and `updateUser` server actions apply the same length rules as their forms, so a direct call can no longer save an empty or oversized value
+- CI: actions pinned to commit SHAs, checkout no longer keeps its token
+
 ## [1.5.0] - 2026-10-18
 
 - Upvotes: new `Vote` model with a unique `(idea, user)` index, an idempotent `setVote` server action that moves `Idea.upvotes` with `$inc` only when a vote is inserted or deleted, and an optimistic `VoteButton` on every card
